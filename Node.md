@@ -3,6 +3,8 @@ ConfigurationNodes are the basic object of Configurate. A node represents any si
 # Creating
 In most cases nodes are constructed by ConfigurationLoaders, either in the process of loading a configuration, or by calling the `ConfigurationLoader#createEmptyNode(ConfigurationOptions)` method. These methods are guaranteed to return the most correct node implementation supported by a specific loader.
 
+**Options**: The ConfigurationOptions object presents a set of options that control the functionality of a configuration node tree. Passing `null` for options is not supported. Instead, use `ConfigurationOptions.defaults()` to get a default options object.
+
 ## Basic
 **Interface**: ConfigurationNode
 
