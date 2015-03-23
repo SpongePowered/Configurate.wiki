@@ -1,5 +1,5 @@
 WIP
 
-# Loading a default config (mergeValues usage)
+## Loading a default config (mergeValues usage)
 
-# Converting from one format to another (YAML->HOCON maybe?)
+## Converting from one format to another (YAML->HOCON maybe?)
