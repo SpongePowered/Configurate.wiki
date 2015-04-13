@@ -1,3 +1,5 @@
+# Home
+
 Welcome to the Configurate wiki!
 Configurate is composed of a few segments. These are:
 

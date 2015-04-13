@@ -1,3 +1,5 @@
+# Cookbook
+
 WIP
 
 ## Loading a default config (mergeValues usage)

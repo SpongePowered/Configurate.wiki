@@ -1,41 +1,44 @@
+# Loaders
+
 Loaders handle serializing a ConfigurationNode structure to or from a target, providing load and save operations for any node.
 
 Loaders are created using builders, which allow setting options on a then-immutable configuration loader.
 Builders accept CharSources and CharSinks (from Guava) as the objects to load and save data with.
 
-# Implementations
+## Implementations
 
-## YAML
+### YAML
 **Format**: [YAML](http://yaml.org)
 
 **Artifact ID**: `configurate-yaml`
 
-### Options
+#### Options
 - Indent: How many spaces wide an indentation level should be
 - Flow style: Block, Flow, or have the yaml library pick. These flow styles are defined in the YAML spec
 
-## Hocon
+### Hocon
 **Format**: [HOCON](https://github.com/typesafehub/config/blob/master/HOCON.md)
 
 **Artifact ID**: `configurate-hocon`
 
-### Options
+#### Options
 The HoconConfigurationLoader's builder exposes ConfigParseOptions and ConfigRenderOptions
 
-## Jackson
+### Jackson
 **Format**: [JSON](http://json.org/)
 
 **Artifact ID**: `configurate-json`
 
-### Options
+#### Options
 - The JsonFactory is exposed in the builder to set features on
-- prettyPrint is configurable
+- indent is configurable
+- the spacing style of field key-value separators is configurable
 
-## Gson
+### Gson
 **Format**: [JSON](http://json.org/)
 
 **Artifact ID**: `configurate-gson`
 
-### Options
+#### Options
 - indent: number of spaces wide an indent should be
 - lenient: whether the parser should handle processes leniently

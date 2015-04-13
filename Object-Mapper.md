@@ -1,7 +1,9 @@
-# Basic Usage
+# Object Mappper
+
+## Basic Usage
 Can only create objects that have no-arg constructor, otherwise restricted to populating already existing objects
 
-# Supported Types
+## Supported Types
 - String, float, double, int, long, byte, char
 - Maps
 - Lists
@@ -10,10 +12,10 @@ Can only create objects that have no-arg constructor, otherwise restricted to po
 
 Other supported types may be added by registering custom TypeSerializers, explained below.
 
-# Extending
-## Adding custom TypeSerializers
+## Extending
+### Adding custom TypeSerializers
 `TypeSerializers.registerSerializer(TypeSerializer)` with custom implementations of TypeSerializer. Newly registered serializers are added with highest priority.
-## Points to extend ObjectMapper
+### Points to extend ObjectMapper
 `collectFields(Map<String, FieldData> fields, Class<? super T> clazz)`: To control how fields that are settings are discovered from a class
 
 `constructObject()`: To control how the object is created
