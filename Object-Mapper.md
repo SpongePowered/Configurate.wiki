@@ -7,6 +7,8 @@ Can only create objects that have no-arg constructor, otherwise restricted to po
 - String, float, double, int, long, byte, char
 - Maps
 - Lists
+- URIs
+- URLs
 - Objects annotated with `@ConfigSerializable` (which are loaded from the object mapper)
 - Enum values
 
