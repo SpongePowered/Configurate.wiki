@@ -16,7 +16,7 @@ Other supported types may be added by registering custom TypeSerializers, explai
 
 ## Extending
 ### Adding custom TypeSerializers
-`TypeSerializers.registerSerializer(TypeSerializer)` with custom implementations of TypeSerializer. Newly registered serializers are added with highest priority.
+`TypeSerializers.getDefaultSerializers().registerType(TypeToken, TypeSerializer)` with custom implementations of TypeSerializer. Newly registered serializers are added with highest priority.
 ### Points to extend ObjectMapper
 `collectFields(Map<String, FieldData> fields, Class<? super T> clazz)`: To control how fields that are settings are discovered from a class
 
