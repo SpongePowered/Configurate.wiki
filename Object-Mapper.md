@@ -1,4 +1,4 @@
-# Object Mappper
+# Object Mapper
 
 ## Basic Usage
 Can only create objects that have no-arg constructor, otherwise restricted to populating already existing objects
