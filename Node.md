@@ -1,6 +1,6 @@
 # Node
 
-ConfigurationNodes are the basic object of Configurate. A node represents any singe point in a configuration tree, and can be used to navigate around the tree to extract values. This page aims to cover the most common points about nodes, but the javadocs present the most complete method-by-method documentation.
+ConfigurationNodes are the basic object of Configurate. A node represents any single point in a configuration tree, and can be used to navigate around the tree to extract values. This page aims to cover the most common points about nodes, but the javadocs present the most complete method-by-method documentation.
 
 ## Creating
 In most cases nodes are constructed by ConfigurationLoaders, either in the process of loading a configuration, or by calling the `ConfigurationLoader#createEmptyNode(ConfigurationOptions)` method. These methods are guaranteed to return the most correct node implementation supported by a specific loader.
