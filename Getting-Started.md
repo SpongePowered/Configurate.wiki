@@ -3,33 +3,39 @@
 Configurate is designed to be easy to get started with. For our examples here we're going to be using the HOCON loader, but any of the other [[loaders|Loaders]] will work similarly.
 
 ## Add as a dependency:
-    - Gradle:
-    ```groovy
-    repositories {
-        maven {
-            url = "https://repo.spongepowered.org/maven"
-            name = "sponge"
-        }
-    }
 
-    dependencies {
-        implementation("org.spongepowered:configurate-hocon:3.7")
+In Gradle:
+
+```groovy
+repositories {
+    maven {
+        url = "https://repo.spongepowered.org/maven"
+        name = "sponge"
     }
-    ```
-    - Maven
-    ```xml
-    <repositories>
-        <repository>
-            <id>sponge</id>
-            <url>https://repo.spongepowered.org/maven</url>
-        </repository>
-    </repositories>
+}
+
+dependencies {
+    implementation("org.spongepowered:configurate-hocon:3.7")
+}
+```
+In Maven:
+
+```xml
+<repositories>
+    <repository>
+        <id>sponge</id>
+        <url>https://repo.spongepowered.org/maven</url>
+    </repository>
+</repositories>
+
+<dependencies>
     <dependency>
         <groupId>org.spongepowered</groupId>
         <artifactId>configurate-hocon</artifactId>
         <version>3.7</version> <!-- this may not be the latest available version -->
     </dependency>
-    ```
+</dependencies>
+```
 
 Make sure to check the [releases](https://github.com/SpongePowered/configurate/releases) page for the latest release.
 
