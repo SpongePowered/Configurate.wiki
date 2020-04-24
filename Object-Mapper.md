@@ -27,7 +27,7 @@ Other supported types may be added by registering custom TypeSerializers, explai
 Here's a example of a standalone ObjectMapper setup. This uses a few value types, some nodes, and shows that type parameters are interpreted where specified.
 
 ```java
-class ObjectMapperDemo {
+public class ObjectMapperExample {
     public static void main(String[] args) throws IOException, ObjectMappingException {
         final Path file = Path.of(args[0]);
         final GsonConfigurationLoader loader = GsonConfigurationLoader.builder()
