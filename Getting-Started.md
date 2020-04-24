@@ -140,8 +140,4 @@ Some formats place specific restrictions on the structure of output data (for ex
 
 ***
 
-Hopefully this gives a brief taste of how to use Configurate for basic configuration needs. For more complicated setups, take a look at the [[Object Mapper]] which allows representing configuration structures as objects, rather than accessing the node directly. As your project evolves, [[Configuration Transformations]] allow making changes to your configuration as a whole, including versioning the configuration structure. For a more in-depth look at the behaviour of any section of Configurate, the [Javadocs] have a thorough description of every class.
-
-For any further questions, feel free to be in touch in the [SpongePowered Discord]
-
-[SpongePowered Discord]: https://discord.gg/sponge
+Hopefully this gives a brief taste of how to use Configurate for basic configuration needs. For more complicated setups, take a look at the [[Object Mapper]] which allows representing configuration structures as objects, rather than accessing the node directly. As your project evolves, [[Transformations]] allow making changes to your configuration as a whole, including versioning the configuration structure. For a more in-depth look at the behaviour of any section of Configurate, the [Javadocs] have a thorough description of every class.
