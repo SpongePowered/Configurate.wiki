@@ -1,7 +1,7 @@
 # Object Mapper
 
 ## Basic Usage
-Can only create objects that have no-arg constructor, otherwise restricted to populating already existing objects
+Can only create objects that have no-arg constructor, otherwise restricted to populating already existing objects. Object mappers will populate all fields annotated with `@Setting`, using the type of a field to determine which type serializer to use. As of v3.7, parameterized object-mappable classes can be used, and their type parameters will be resolved in fields.
 
 ## Supported Types
 - String, float, double, int, long, byte, char
@@ -67,6 +67,7 @@ class MyConfiguration {
     private Pattern filter = Pattern.compile("cars?"); // Set defaults by initializing the field
 
     // As long as custom classes are annotated with @ConfigSerializable, they can be nested as ordinary fields.
+    @Setting
     private List<Section> sections = new ArrayList<>();
 
     public @Nullable String getItemName() {
