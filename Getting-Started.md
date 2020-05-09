@@ -1,6 +1,6 @@
 # Getting Started
 
-Configurate is designed to be easy to get started with. For our examples here we're going to be using the HOCON loader, but any of the other [[loaders|Loaders]] will work similarly.
+Configurate is designed to be easy to get started with. For our examples here we're going to be using the HOCON loader, but any of the other [[loaders|Loaders]] will work similarly. The full source code for this example is [included in the examples repository](https://github.com/SpongePowered/Configurate/blob/3.x/configurate-examples/src/main/java/ninja/leaping/configurate/examples/Tutorial.java)
 
 ## Add as a dependency:
 
