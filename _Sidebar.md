@@ -5,6 +5,7 @@
     - [[Node]]
     - [[Loaders]]
     - [[Object Mapper]]
+    - [[Type Serializers]]
     - [[Transformations]]
     - [[Kotlin]]
 
