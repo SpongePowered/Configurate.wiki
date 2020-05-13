@@ -71,7 +71,7 @@ This transformation made smaller changes -- note the change in value at `["serve
 
 # Visitors
 
-`ConfigurationNodes` can be traversed using the visitor pattern -- and Configurate has built-in handling for visitors. Just implement the `ConfigurationVisitor` interface or any of its sub-interfaces, and with `ConfigurationNode.visit()`, you're off. This is the same system that the [Gson loader](https://github.com/SpongePowered/Configurate/blob/3.x/configurate-gson/src/main/java/ninja/leaping/configurate/gson/GsonVisitor.java) uses to write configuration nodes to files.
+While transformations allow precise modifications at specific points in the configuration tree, visitors make it easy to work with an entire configuration tree. Just implement the `ConfigurationVisitor` interface or any of its sub-interfaces, and with `ConfigurationNode.visit()`, you're off. This is the same system that the [Gson loader](https://github.com/SpongePowered/Configurate/blob/3.x/configurate-gson/src/main/java/ninja/leaping/configurate/gson/GsonVisitor.java) uses to write configuration nodes to files, and that Sponge uses to remove any redundant values from its hierarchical configuration system.
 
 
 
