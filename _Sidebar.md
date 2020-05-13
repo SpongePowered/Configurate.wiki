@@ -6,7 +6,9 @@
     - [[Loaders]]
     - [[Object Mapper]]
     - [[Type Serializers]]
-    - [[Transformations]]
+    - [[Transformations and Visitors]]
     - [[Kotlin]]
+- Compared to other libries
+    - [[Bukkit Configuration|From Bukkit Configuration]]
 
 - [[Cookbook]]
