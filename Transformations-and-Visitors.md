@@ -69,5 +69,9 @@ version=1
 
 This transformation made smaller changes -- note the change in value at `["server", "version"]` and the updated `version` value. This is just the tip of the iceberg -- a more complicated configuration can use these components to completely change the layout of a configuration file. For example, [PermissionsEx](https://github.com/PEXPlugins/PermissionsEx/blob/c41e4ddd0127e3b61419aefcb27ac5f16639aa48/permissionsex-core/src/main/java/ca/stellardrift/permissionsex/backend/file/SchemaMigrations.java#L48) uses this system to manage its permissions storage files. We hope to see you using these tools to make configuration wipes a thing of the past!
 
+# Visitors
+
+`ConfigurationNodes` can be traversed using the visitor pattern -- and Configurate has built-in handling for visitors. Just implement the `ConfigurationVisitor` interface or any of its sub-interfaces, and with `ConfigurationNode.visit()`, you're off. This is the same system that the [Gson loader](https://github.com/SpongePowered/Configurate/blob/3.x/configurate-gson/src/main/java/ninja/leaping/configurate/gson/GsonVisitor.java) uses to write configuration nodes to files.
+
 
 
