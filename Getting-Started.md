@@ -8,31 +8,21 @@ In Gradle:
 
 ```groovy
 repositories {
-    maven {
-        url = "https://repo.spongepowered.org/maven"
-        name = "sponge"
-    }
+    mavenCentral()
 }
 
 dependencies {
-    implementation("org.spongepowered:configurate-hocon:3.7")
+    implementation("org.spongepowered:configurate-hocon:3.7.1")
 }
 ```
 In Maven:
 
 ```xml
-<repositories>
-    <repository>
-        <id>sponge</id>
-        <url>https://repo.spongepowered.org/maven</url>
-    </repository>
-</repositories>
-
 <dependencies>
     <dependency>
         <groupId>org.spongepowered</groupId>
         <artifactId>configurate-hocon</artifactId>
-        <version>3.7</version> <!-- this may not be the latest available version -->
+        <version>3.7.1</version> <!-- this may not be the latest available version -->
     </dependency>
 </dependencies>
 ```
