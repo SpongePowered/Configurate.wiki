@@ -8,7 +8,7 @@
     - [[Type Serializers]]
     - [[Transformations and Visitors]]
     - [[Kotlin]]
-- Compared to other libaries
+- Compared to other libraries
     - [[Bukkit Configuration|From Bukkit Configuration]]
 
 - [[Cookbook]]
