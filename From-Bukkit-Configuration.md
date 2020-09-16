@@ -19,16 +19,16 @@ Accessing a node will always return an object. To detect if a node is actually s
 
 Bukkit | Configurate
 ------ | -----------
-`Configuration conf = YAMLConfiguration.loadConfiguration(file);` | `final YamlConfigurationLoader loader = YamlConfigurationLoader.builder().setPath(path).build(); ConfigurationNode conf = loader.load()`
+`Configuration conf = YAMLConfiguration.loadConfiguration(file);` | `final YAMLConfigurationLoader loader = YAMLConfigurationLoader.builder().setPath(path).build(); ConfigurationNode conf = loader.load()`
 
 Additionally, most options determining how a configuration is represented (indent, block or flow style, etc) are controlled by the loader rather than the configuration itself.
 
 ## Serializing complex types
 
-Bukkit configurations have specific methods for working with Bukkit types. Configurate on the other hand is a standalone configuration API. It converts from specific types using [[Type Serializers]], accessed through the `getValue(TypeToken type, Object default)`
+Bukkit configurations have specific methods for working with Bukkit types. Configurate on the other hand is a standalone configuration API. It converts from specific types using [[Type Serializers]], accessed through the `getValue(TypeToken<T> type, Object default)`
 
 Bukkit | Configurate
 ------ | ------------
-`conf.getLocation("a.b")` | `conf.getNode("a", "b").getValue(new TypeToken<Location<World>>() {})`
+`conf.getLocation("a.b")` | `conf.getNode("a", "b").getValue(new TypeToken<Location>() {})`
 
 Configurate also has an integrated [[object mapper]] that removes a lot of the boilerplate of extracting data from configurations. See its documentation for more details.
