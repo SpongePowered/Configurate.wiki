@@ -14,7 +14,7 @@ Builders accept `Callable<BufferedReader>`s and `Callable<BufferedWriter>`s as f
 
 #### Options
 - Indent: How many spaces wide an indentation level should be
-- Flow style: Block, Flow, or have the yaml library pick. These flow styles are defined in the YAML spec
+- Node style: Block, Flow, or have the yaml library pick. These flow styles are defined in the YAML spec
 
 ### Hocon
 **Format**: [HOCON](https://github.com/typesafehub/config/blob/master/HOCON.md)
@@ -31,7 +31,7 @@ The HoconConfigurationLoader's builder exposes ConfigParseOptions and ConfigRend
 ### Jackson
 **Format**: [JSON](http://json.org/)
 
-**Artifact ID**: `configurate-json`
+**Artifact ID**: `configurate-jackson`
 
 This is an alternative JSON parser. It supports streaming loading.
 
