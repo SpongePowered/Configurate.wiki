@@ -8,28 +8,32 @@ In most cases nodes are constructed by ConfigurationLoaders, either in the proce
 **Options**: The ConfigurationOptions object presents a set of options that control the functionality of a configuration node tree. Passing `null` for options is not supported. Instead, use `ConfigurationOptions.defaults()` to get a default options object.
 
 ### Basic
-**Interface**: ConfigurationNode
+**Interface**: `BasicConfigurationNode`
 
-**Construct**: `SimpleConfigurationNode.root()`
+**Construct**: `BasicConfigurationNode.root()`
 ### Commented
 **Interface**: CommentedConfigurationNode
 
-**Construct**: `SimpleCommentedConfigurationNode.root()`
+**Construct**: `CommentedConfigurationNode.root()`
 
 ## Navigating
 ### Where am I?
-**getKey()**: Return the key of the current node
+**key()**: Return the key of the current node
 
-**getPath()**: Return the full path of the current node. This one is kinda expensive because it has to create the array from parents
+**path()**: Return the full path of the current node. This one is kinda expensive because it has to create the array from parents
 
-**getParent()**: Gets the current parent. If the parent is not attached, this may not be the final parent once this node becomes attached
+**parent()**: Gets the current parent. If the parent is not attached, this may not be the final parent once this node becomes attached
 
 ### Let's go
-**getNode(Object... path)**: Get a node at the given path. Each element in the path array is a single level. This method will create a new unattached node if none are present, meaning that it never returns null
+**node(Object... path)**: Get a node at the given path. Each element in the path array is a single level. This method will create a new unattached node if none are present, meaning that it never returns null
+
+**node(Iterable&lt;?&gt; path)**: Get a node at the given path. Each element in the path `Iterable` is a single level. This method will create a new unattached node if none are present, meaning that it never returns null
 
 ## What do you value?
-**getValue()** and **getValue(Object default)**: Returns the raw value for the node. If the node is a compound value like a list or a map, this method will unwrap the child nodes (recursively) to give a List or Map return value.
+**get(Class&lt;T&gt;)**/**get(Class&lt;T&gt;, T default)**/**get(TypeToket&lt;T&gt;)**/**get(TypeToken&lt;T&gt;, T default)**: Returns the raw value for the node. If the node is a compound value like a list or a map, this method will unwrap the child nodes (recursively) to give a List or Map return value.
 
 There exist methods to convert this object to values of different types: getString, Int, Float, etc. The **getList(Function<Object,T> converter)** method is a bit more interesting. It takes a function that is executed for each element in the list to get its final value.
 
-**setValue(Object value)**: Sets the value, wrapping compound values as necessary. Configurate itself does not do any filtering on value types -- that's up to the loader to do.
+**set(Object value)**: Sets the value, wrapping compound values as necessary. A type serializer will be chosen based on the `Class` of the provided objects. For values of parameterized types (`Map<K, V>`, `List<T>`, etc.) one of the TypeToken overloads must be used instead.
+
+**raw()** and **raw(Object)**: Work with the raw value of the node, bypassing any type serializers. These values must be types supported by the loaders being used.
