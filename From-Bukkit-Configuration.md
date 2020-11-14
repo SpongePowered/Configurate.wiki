@@ -1,4 +1,4 @@
-Configurate is different from Bukkit's configuration in a number of ways, and there are some definite 'gotchas' due to different design decisions. This page gives an overview of some of the key differences, but [Javadocs](https://configurate.aoeu.xyz/apidocs) and [examples](https://github.com/SpongePowered/Configurate/tree/3.x/configurate-examples) provide more thorough details about idiomatic Configurate usage.
+Configurate is different from Bukkit's configuration in a number of ways, and there are some definite 'gotchas' due to different design decisions. This page gives an overview of some of the key differences, but [Javadocs](https://configurate.aoeu.xyz/apidocs) and [examples](https://github.com/SpongePowered/Configurate/tree/master/examples) provide more thorough details about idiomatic Configurate usage.
 
 
 ## No dotted keys
@@ -7,7 +7,7 @@ Where on Bukkit a value can be accessed directly by a dotted string, Configurate
 
 Bukkit | Configurate
 ------ | ------------
-`config.get("main.settings")` | `config.getNode("main", "settings").getString()`
+`config.get("main.settings")` | `config.node("main", "settings").getString()`
 
 ## Nodes are automatically created
 
@@ -19,16 +19,16 @@ Accessing a node will always return an object. To detect if a node is actually s
 
 Bukkit | Configurate
 ------ | -----------
-`Configuration conf = YAMLConfiguration.loadConfiguration(file);` | `final YAMLConfigurationLoader loader = YAMLConfigurationLoader.builder().setPath(path).build(); ConfigurationNode conf = loader.load()`
+`Configuration conf = YAMLConfiguration.loadConfiguration(file);` | `final YamlConfigurationLoader loader = YamlConfigurationLoader.builder().path(path).build(); final ConfigurationNode conf = loader.load()`
 
 Additionally, most options determining how a configuration is represented (indent, block or flow style, etc) are controlled by the loader rather than the configuration itself.
 
 ## Serializing complex types
 
-Bukkit configurations have specific methods for working with Bukkit types. Configurate on the other hand is a standalone configuration API. It converts from specific types using [[Type Serializers]], accessed through the `getValue(TypeToken<T> type, Object default)`
+Bukkit configurations have specific methods for working with Bukkit types. Configurate on the other hand is a standalone configuration API. It converts from specific types using [[Type Serializers]], accessed through the `get(TypeToken<T> type, Object default)` method.
 
 Bukkit | Configurate
 ------ | ------------
-`conf.getLocation("a.b")` | `conf.getNode("a", "b").getValue(new TypeToken<Location>() {})`
+`conf.getLocation("a.b")` | `conf.node("a", "b").get(Location.class`
 
 Configurate also has an integrated [[object mapper]] that removes a lot of the boilerplate of extracting data from configurations. See its documentation for more details.

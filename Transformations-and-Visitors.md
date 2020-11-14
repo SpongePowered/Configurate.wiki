@@ -13,7 +13,7 @@ The versioned transformer is designed to make it simple to build versioned confi
 
 ## Example
 
-One of the examples provided with Configurate [shows how to use transformations](https://github.com/SpongePowered/Configurate/blob/3.x/configurate-examples/src/main/java/ninja/leaping/configurate/examples/Transformations.java). Given an input file specified as a command-line parameter, this example will perform the written schema versions.
+One of the examples provided with Configurate [shows how to use transformations](https://github.com/SpongePowered/Configurate/blob/master/examples/src/main/java/org/spongepowered/configurate/examples/Transformations.java). Given an input file specified as a command-line parameter, this example will perform the written schema versions.
 
 To visualize this, let's start out with our initial version:
 
@@ -48,7 +48,7 @@ section {
 version=0
 ```
 
-Note the added `version` option. The [base transformation of this example](https://github.com/SpongePowered/Configurate/blob/3.x/configurate-examples/src/main/java/ninja/leaping/configurate/examples/Transformations.java#L47) uses this key to know which transformations to apply to a configuration. The VersionedTransformation itself also will apply all transformations needed to bring a configuration file up to the latest version in one go, so the above version 0 configuration won't actually be output by the example as-is. What will be output is this final configuration, applying the [zero to one](https://github.com/SpongePowered/Configurate/blob/3.x/configurate-examples/src/main/java/ninja/leaping/configurate/examples/Transformations.java#L75) transformation:
+Note the added `version` option. The [base transformation of this example](https://github.com/SpongePowered/Configurate/blob/master/examples/src/main/java/org/spongepowered/configurate/examples/Transformations.java#L47) uses this key to know which transformations to apply to a configuration. The VersionedTransformation itself also will apply all transformations needed to bring a configuration file up to the latest version in one go, so the above version 0 configuration won't actually be output by the example as-is. What will be output is this final configuration, applying the [zero to one](https://github.com/SpongePowered/Configurate/blob/master/examples/src/main/java/org/spongepowered/configurate/examples/Transformations.java#L75) transformation:
 
 ```
 server {
@@ -71,7 +71,7 @@ This transformation made smaller changes -- note the change in value at `["serve
 
 # Visitors
 
-While transformations allow precise modifications at specific points in the configuration tree, visitors make it easy to work with an entire configuration tree. Just implement the `ConfigurationVisitor` interface or any of its sub-interfaces, and with `ConfigurationNode.visit()`, you're off. This is the same system that the [Gson loader](https://github.com/SpongePowered/Configurate/blob/3.x/configurate-gson/src/main/java/ninja/leaping/configurate/gson/GsonVisitor.java) uses to write configuration nodes to files, and that Sponge uses to remove any redundant values from its hierarchical configuration system.
+While transformations allow precise modifications at specific points in the configuration tree, visitors make it easy to work with an entire configuration tree. Just implement the `ConfigurationVisitor` interface or any of its sub-interfaces, and with `ConfigurationNode.visit()`, you're off. This is the same system that the [Gson loader](https://github.com/SpongePowered/Configurate/blob/3.x/format/gson/src/main/java/org/spongepowered/configurate/gson/GsonVisitor.java) uses to write configuration nodes to files, and that Sponge uses to remove any redundant values from its hierarchical configuration system.
 
 
 
