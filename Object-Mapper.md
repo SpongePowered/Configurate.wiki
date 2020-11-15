@@ -5,9 +5,9 @@ Can only create objects that have no-arg constructor, otherwise restricted to po
 
 ## Supported Types
 
-`String`                      | `float`   | `double` | `int`     | `long`    | `byte`
-`ConfigurationNode`           | `char`    | `Map`    | `List`    | `Set`     | `URL`
-`@ConfigSerializable` objects | `boolean` | `UUID`   | `Pattern` | any array | `URI`
+`String`                      | `float`   | `double` | `int`     | `long`    | `byte` |
+`ConfigurationNode`           | `char`    | `Map`    | `List`    | `Set`     | `URL`  |
+`@ConfigSerializable` objects | `boolean` | `UUID`   | `Pattern` | any array | `URI`  |
 `enum` class values           | `short`   | `Path`   | `File`
 
 Other supported types may be added by registering custom TypeSerializers, explained below.
