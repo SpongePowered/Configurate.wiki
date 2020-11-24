@@ -7,8 +7,8 @@ This wiki currently documents **Configurate 4.0.0**. The documentation may not b
 Configurate is composed of a few segments. These are:
 
 - [[Loaders]]: Load that config in from a file
-- [[Node]]: Working with the data
-- [[Object Mapper]]: Getting a fancy object representing configuration data
+- [[Node]]: Working with the configuration data directly
+- [[Type Serializers]] and [[Object Mapper]]: Converting between basic configuration data and more complex native structures.
 - [[Transformations and Visitors]]: Simple ways to perform operations across an entire configuration tree
 - [[Cookbook]]: Code examples for common use cases
 
