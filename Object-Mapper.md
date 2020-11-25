@@ -1,39 +1,35 @@
 # Object Mapper
 
+The object mapper is a specialized `TypeSerializer` that can extract information from Java objects to be able to serialize and deserialize them from `ConfigurationNode`s.
+
 ## Basic Usage
-Can only create objects that have no-arg constructor, otherwise restricted to populating already existing objects. Object mappers will populate all fields annotated with `@Setting`, using the type of a field to determine which type serializer to use. As of v3.7, parameterized object-mappable classes can be used, and their type parameters will be resolved in fields.
+
+The object mapper can only create objects that have no-arg constructor, are `record` classes, or with \[\[the Kotlin extras module|Kotlin\]\] `data` classes, but is otherwise restricted to populating already existing objects (with a `ObjectMapper.Mutable` instance). It's generally easier to work with immutable data types, which is why the method assuming mutability is only exposed in a subtype.
 
 ## Supported Types
 
-`String`                      | `float`   | `double` | `int`     | `long`    | `byte` |
-`ConfigurationNode`           | `char`    | `Map`    | `List`    | `Set`     | `URL`  |
-`@ConfigSerializable` objects | `boolean` | `UUID`   | `Pattern` | any array | `URI`  |
-`enum` class values           | `short`   | `Path`   | `File`
-
-Other supported types may be added by registering custom TypeSerializers, explained below.
+The object mapper supports any of the standard \[\[type serializers|Type Serializers\]\] registered with a node's type serializer collection.
 
 ## Extending
-### Adding custom TypeSerializers
-Create a new child `TypeSerializer`, which can be used when creating a node:
-
-```java
-final TypeSerializerCollection own = TypeSerializerCollection.defaults().childBuilder()
-        .register(MyCustomType.class, MyCustomTypeSerializer.INSTANCE)
-        .build();
-```
-
-This can be passed through to a configuration loader as well. Here is an example with the YAML loader.
-
-```java
-final YamlConfigurationLoader loader = YamlConfigurationLoader.builder()
-        .defaultOptions(o -> o.serializers(own))
-        .path(Paths.get("config.yml"))
-        .build()
-```
 
 ### Extending the object mapper
 
 As of version 4.0, the object mapper has defined extension points, set up on an `ObjectMapper.Factory.Builder`. See their class documentation for details on what each one does.
+
+To use customized object mapper factories, they must be registered with a `TypeSerializerCollection`. For example:
+
+```java
+public ConfigurationLoader<?> createLoader(final Path source) {
+    final ObjectMapper.Factory customFactory = ObjectMapper.factoryBuilder()
+        .addResolver(NodeResolver.onlyWithSetting())
+        .build();
+        
+    return YamlConfigurationLoader.builder()
+        .path(source)
+        .defaultOptions(opts -> opts.serializers(build -> build.registerAnnotatedObjects(customFactory)))
+        .build;
+}
+```
 
 ## Bringing it all together
 
@@ -136,8 +132,4 @@ public final class ObjectMapperExample {
     }
 
 }
-
 ```
-
-
-
