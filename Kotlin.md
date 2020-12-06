@@ -36,18 +36,24 @@ The `T.mapper()` extension function allows accessing an ObjectMapper built for a
 **since 4.0**: Kotlin extras adds support for using `data` classes with the ObjectMapper, as long as kotlin-reflect is available. The mapper factory returned by the extension functions in the `extra-kotlin` module is already configured to use this. When using other ways of accessing node values, you'll want to configure this yourself:
 
 ```kotlin
-    return YamlConfigurationLoader.builder()
-        .path(source)
-        .defaultOptions {
-            it.serializers { s ->
-                s.registerAnnotatedObjects(
-                    ObjectMapper.factoryBuilder()
-                        .addDiscoverer(dataClassFieldDiscoverer())
-                        .build()
-                )
-            }
+val loader = HoconConfigurationLoader.builder()
+    .path(source)
+    .defaultOptions { options ->
+        options.serializers { builder ->
+            builder.registerAnnotatedObjects(objectMapperFactory())
         }
-        .build()
+    }
+    .build()
+val node = loader.load()
+// set serialization type implicitly
+var config: Config? = node.get()
+// or specify it explicitly
+config = node.get(Config::class)
+config = node.get<Config>()
+
+// This annotation is necessary for our objectMapperFactory above to match the filter
+@ConfigSerializable
+data class Config(val one: String?, val two: String?)
 ```
 
 ## `kotlinx.serialization`
