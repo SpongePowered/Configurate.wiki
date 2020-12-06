@@ -6,6 +6,10 @@ The object mapper is a specialized `TypeSerializer` that can extract information
 
 The object mapper can only create objects that have no-arg constructor, are `record` classes, or with \[\[the Kotlin extras module|Kotlin\]\] `data` classes, but is otherwise restricted to populating already existing objects (with a `ObjectMapper.Mutable` instance). It's generally easier to work with immutable data types, which is why the method assuming mutability is only exposed in a subtype.
 
+## Naming Scheme
+
+Property names can be transformed between the config file and the object being mapped onto. **The default behavior is to map `kebab-case` in a config file to `camelCase` in an object.** This can be adjusted in the object mapper factory options, or it can be overridden on a particular property using the `@Setting` annotation.
+
 ## Supported Types
 
 The object mapper supports any of the standard \[\[type serializers|Type Serializers\]\] registered with a node's type serializer collection.
