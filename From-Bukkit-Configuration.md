@@ -29,6 +29,6 @@ Bukkit configurations have specific methods for working with Bukkit types. Confi
 
 Bukkit | Configurate
 ------ | ------------
-`conf.getLocation("a.b")` | `conf.node("a", "b").get(Location.class`
+`conf.getLocation("a.b")` | `conf.node("a", "b").get(Location.class)`
 
 Configurate also has an integrated [[object mapper]] that removes a lot of the boilerplate of extracting data from configurations. See its documentation for more details.
