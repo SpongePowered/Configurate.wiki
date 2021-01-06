@@ -30,7 +30,9 @@ In most cases nodes are constructed by ConfigurationLoaders, either in the proce
 **node(Iterable&lt;?&gt; path)**: Get a node at the given path. Each element in the path `Iterable` is a single level. This method will create a new unattached node if none are present, meaning that it never returns null
 
 ## What do you value?
-**get(Class&lt;T&gt;)**/**get(Class&lt;T&gt;, T default)**/**get(TypeToket&lt;T&gt;)**/**get(TypeToken&lt;T&gt;, T default)**: Returns the raw value for the node. If the node is a compound value like a list or a map, this method will unwrap the child nodes (recursively) to give a List or Map return value.
+**get(Class&lt;T&gt;)**/**get(Class&lt;T&gt;, T default)**/**get(TypeToken&lt;T&gt;)**/**get(TypeToken&lt;T&gt;, T default)**: Returns the raw value for the node. If the node is a compound value like a list or a map, this method will unwrap the child nodes (recursively) to give a List or Map return value.
+
+#### Caution: A lot of projects have their own `TypeToken`s which could be accidentally imported. We use only the `io.leangen.geantyref.TypeToken` class in Configurate.
 
 There exist methods to convert this object to values of different types: getString, Int, Float, etc. The **getList(Function<Object,T> converter)** method is a bit more interesting. It takes a function that is executed for each element in the list to get its final value.
 
