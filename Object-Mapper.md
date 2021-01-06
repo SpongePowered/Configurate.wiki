@@ -47,36 +47,23 @@ public final class ObjectMapperExample {
     public static void main(final String[] args) throws ConfigurateException {
         final Path file = Paths.get(args[0]);
         final HoconConfigurationLoader loader = HoconConfigurationLoader.builder()
-                .defaultOptions(opts -> opts.shouldCopyDefaults(true))
-                .path(file) // or setUrl(), or setFile(), or setSource/Sink
+                .path(file) // or url(), or source/sink
                 .build();
 
         final CommentedConfigurationNode node = loader.load(); // Load from file
-        final MyConfiguration config = MyConfiguration.loadFrom(node); // Populate object
+        final MyConfiguration config = node.get(MyConfiguration.class); // Populate object
 
         // Do whatever actions with the configuration, then...
         config.itemName("Steve");
 
-        config.saveTo(node); // Update the backing node
+        node.set(MyConfiguration.class, config); // Update the backing node
         loader.save(node); // Write to the original file
     }
 
     @ConfigSerializable
     static class MyConfiguration {
 
-        private static final ObjectMapper<MyConfiguration> MAPPER;
-
-        static {
-            try {
-                MAPPER = ObjectMapper.factory().get(MyConfiguration.class); // We hold on to the instance of our ObjectMapper
-            } catch (final SerializationException e) {
-                throw new ExceptionInInitializerError(e);
-            }
-        }
-
-        public static MyConfiguration loadFrom(final ConfigurationNode node) throws SerializationException {
-            return MAPPER.load(node);
-        }
+        // Fields must be non-final to be modified
 
         private @Nullable String itemName;
 
@@ -110,10 +97,6 @@ public final class ObjectMapperExample {
                 this.decoratedName = "[" + this.itemName + "]";
             }
             return this.decoratedName;
-        }
-
-        public <N extends ScopedConfigurationNode<N>> void saveTo(final N node) throws SerializationException {
-            MAPPER.save(this, node);
         }
 
     }
