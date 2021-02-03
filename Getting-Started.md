@@ -45,7 +45,7 @@ Then, we'll load `myproject.conf`:
 
 ```java
 final HoconConfigurationLoader loader = HoconConfigurationLoader.builder()
-        .setPath(Path.of("myproject.conf")) // Set where we will load and save to
+        .path(Path.of("myproject.conf")) // Set where we will load and save to
         .build();
 
 CommentedConfigurationNode root;
