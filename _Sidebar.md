@@ -1,6 +1,5 @@
 - [[Home]]
 - [[Getting Started]]
-
 - Subsystems
     - [[Node]]
     - [[Loaders]]
@@ -10,5 +9,4 @@
     - [[Kotlin]]
 - Compared to other libraries
     - [[Bukkit Configuration|From Bukkit Configuration]]
-
 - [[Cookbook]]
