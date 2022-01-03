@@ -69,7 +69,7 @@ final class BeverageSerializer implements TypeSerializer<Beverage> {
     public Beverage deserialize(final Type type, final ConfigurationNode source) throws SerializationException {
         final ConfigurationNode temperatureNode = nonVirtualNode(source, TEMPERATURE);
         final int temperature = temperatureNode.getInt();
-        if (temperature < 0 || temperature > 100) { // beverages are liquid, which is between 0 and 100 degrees cersius
+        if (temperature < 0 || temperature > 100) { // beverages are liquid, which is between 0 and 100 degrees celsius
             // Throw an exception that specifically refers to the temperature field and its type, not the containing node
             throw new SerializationException(temperatureNode, int.class, "A beverage must be in liquid form, but this one had a temperature of " + temperature + "deg C!");
         }
