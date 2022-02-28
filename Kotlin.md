@@ -6,7 +6,7 @@ In Gradle:
 
 ```kotlin
 dependencies {
-    implementation("org.spongepowered:configurate-extra-kotlin:4.0.0")
+    implementation("org.spongepowered:configurate-extra-kotlin:4.1.2")
 }
 
 ```
@@ -19,7 +19,7 @@ In Maven:
     <dependency>
         <groupId>org.spongepowered</groupId>
         <artifactId>configurate-extra-kotlin</artifactId>
-        <verison>4.0.0</version>
+        <verison>4.1.2</version>
     </dependency>
     <!-- ... -->
 </dependencies>
