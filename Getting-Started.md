@@ -12,7 +12,7 @@ repositories {
 }
 
 dependencies {
-    implementation("org.spongepowered:configurate-hocon:4.0.0")
+    implementation("org.spongepowered:configurate-hocon:4.1.2")
 }
 ```
 In Maven:
@@ -22,7 +22,7 @@ In Maven:
     <dependency>
         <groupId>org.spongepowered</groupId>
         <artifactId>configurate-hocon</artifactId>
-        <version>4.0.0</version> <!-- this may not be the latest available version -->
+        <version>4.1.2</version> <!-- this may not be the latest available version -->
     </dependency>
 </dependencies>
 ```
