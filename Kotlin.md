@@ -19,7 +19,7 @@ In Maven:
     <dependency>
         <groupId>org.spongepowered</groupId>
         <artifactId>configurate-extra-kotlin</artifactId>
-        <verison>4.1.2</version>
+        <version>4.1.2</version>
     </dependency>
     <!-- ... -->
 </dependencies>
