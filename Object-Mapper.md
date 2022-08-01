@@ -31,13 +31,13 @@ public ConfigurationLoader<?> createLoader(final Path source) {
     return YamlConfigurationLoader.builder()
         .path(source)
         .defaultOptions(opts -> opts.serializers(build -> build.registerAnnotatedObjects(customFactory)))
-        .build;
+        .build();
 }
 ```
 
 ## Bringing it all together
 
-Here's a example of a standalone ObjectMapper setup. This uses a few value types, some nodes, and shows that type parameters are interpreted where specified.
+Here's an example of a standalone ObjectMapper setup. This uses a few value types, some nodes, and shows that type parameters are interpreted where specified.
 
 ```java
 public final class ObjectMapperExample {
