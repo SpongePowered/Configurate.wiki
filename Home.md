@@ -2,7 +2,7 @@
 
 Welcome to the Configurate wiki!
 
-This wiki currently documents **Configurate 4.0.0**. The documentation may not be accurate for other versions.
+This wiki currently documents **Configurate 4.1.2**. The documentation may not be accurate for other versions.
 
 Configurate is composed of a few segments. These are:
 
