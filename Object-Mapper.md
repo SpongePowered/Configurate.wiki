@@ -25,7 +25,7 @@ To use customized object mapper factories, they must be registered with a `TypeS
 ```java
 public ConfigurationLoader<?> createLoader(final Path source) {
     final ObjectMapper.Factory customFactory = ObjectMapper.factoryBuilder()
-        .addResolver(NodeResolver.onlyWithSetting())
+        .addNodeResolver(NodeResolver.onlyWithSetting())
         .build();
         
     return YamlConfigurationLoader.builder()
