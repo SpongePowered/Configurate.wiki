@@ -103,7 +103,7 @@ Of course, this registration can be combined with any other customizations to th
 
 ## Making a collection of serializers for others
 
-The process is not much different when making serializers for distribution. However, he individual serializer classes should usually not be exposed API -- instead, a collection should be built containing custom serializers. This collection is then the only thing exposed in-api. Users can add all serializers at once using `TypeSerializerCollection.Builder.registerAll()`.
+The process is not much different when making serializers for distribution. However, the individual serializer classes should usually not be exposed API -- instead, a collection should be built containing custom serializers. This collection is then the only thing exposed in-api. Users can add all serializers at once using `TypeSerializerCollection.Builder.registerAll()`.
 
 For example, given an imaginary library called `Axlotl` providing some serializers, end users could create a loader that used those serializers like so:
 
